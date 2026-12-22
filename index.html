@@ -3,12 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <title>Audio Visualizer</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <input type="file" id="file" accept="audio/*">
     <audio id="audio" controls></audio>
-    <canvas id="canvas" width="600" height="600"></canvas>
+    <div class="visualizador">
+        <h1>My audio visualizer</h1>
+        <canvas id="canvas" width="600" height="600"></canvas>
 
+    </div>
+        
     <script>
         const file = document.getElementById("file"); // file uploader
         const audio = document.getElementById("audio"); // you play audio through this
@@ -49,24 +54,28 @@
         };
         function draw() { // define a function called 'draw'
             analyzer.getByteFrequencyData(data);
-            let step = (Math.PI * 2)/ data.length;
+            
             ctx.clearRect(0, 0, canvas.width, canvas.height); // clear any other rectangles
-
-            const barWidth = canvas.width / data.length; // define a bar width
-
-            for (let i = 0; i < data.length; i++) { // loop through all frequencies in our data
-                angle = step * i
-                const height = data[i];
-                ctx.fillStyle = `hsl(${i / data.length * 360 + 5}, 80%, 60%)`;
-                ctx.translate(centerX,centerY);
+            const barras = 70;
+            const start = -90 * Math.PI /180
+            const step = (270 * Math.PI  / 180 )/ (barras -1);
+            const usadas = Math.floor(data.length * 0.45);
+            for (let i = 0; i < barras; i++) { // loop through all frequencies in our data
+                const value = data[Math.floor(i * usadas / barras)]
+                const color = `hsl(${i / barras * 360 + 5}, 80%, 60%)`;
                 ctx.save();
-                ctx.rotate(angle);
-                ctx.fillRect(
-                    i * barWidth,
-                    canvas.height - height,
-                    barWidth - 1,
-                    height,
-                ); // create one bar!
+                ctx.translate(centerX,centerY);
+                ctx.rotate(start + step * i);
+                ctx.fillStyle = color;
+                ctx.beginPath();
+                ctx.roundRect(
+                    80,
+                    -2,
+                    3+ value * 0.7,
+                    4,
+                    2
+                );
+                ctx.fill();
                 ctx.restore();
             }
             requestAnimationFrame(draw);
