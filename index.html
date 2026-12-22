@@ -32,6 +32,7 @@
         let data;
         let centerY = canvas.height/2;
         let centerX = canvas.width/2;
+        const onda = new Uint8Array(512)
         
         audio.onplay = () => { // upon playing the song
             if (!audioCtx) { // make sure everything is only initialized once
@@ -81,7 +82,27 @@
                 ctx.fill();
                 ctx.restore();
             }
-            requestAnimationFrame(draw);
+            drawWave()
+            requestAnimationFrame(draw)
+        }
+
+        function drawWave() {
+            analyzer.getByteTimeDomainData(onda);
+            ctx.save()
+            ctx.beginPath()
+            for (let i = 0; i < onda.length; i+=8) {
+                const angle = (-90 + 270 * i / (onda.length - 1)) * Math.PI / 180;
+                const radio = 55 + (onda[i] - 128) / 128 * 10;
+                const x = centerX + Math.cos(angle) * radio;
+                const y = centerY + Math.sin(angle) * radio
+
+                if (i === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            }
+            ctx.strokeStyle = "#efe8d8"
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            ctx.restore();
         }
     </script>
 </body>
