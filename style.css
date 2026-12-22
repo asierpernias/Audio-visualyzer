@@ -4,7 +4,7 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    background: linear-gradient(rgb(255, 255, 255), rgb(69, 52, 255));
+    background: radial-gradient(circle at 60% 40%, #15595c, #0a2427 55%, #050b0c);
 }
 .visualizador {
     position: relative;
@@ -12,13 +12,39 @@ body {
 }
 .visualizador h1 {
     position: absolute;
-    top: 170px;
-    left: 70px;
-    width: 220px;
+    top: 140px;
+    left: 20px;
+    width: 260px;
     margin: 0;
-    color: rgb(20, 25, 120);
     text-align: right;
-    font-size: 50px;
-    text-shadow: 2px solid rgb(10, 12.5, 60);
+    color: #efe8d8;
+    font-family: "Unbounded", sans-serif;
+    text-align: right;
+    font-size: 40px;
+    text-shadow: 0 0 12px solid rgb(10, 12.5, 60);
     font-weight: 900;
+}
+
+#file {
+    color: #efe8d8;
+    font-family: "Unbounded";
+    font-size: 11px;
+    max-width: 320px;
+}
+
+#file::file-selector-button {
+    margin-right: 12px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 17.5px;
+    background: #2bb3ad;
+    color: #050b0c;
+    font-family: "Unbounded", sans-serif;
+    font-weight: 900;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+#file::file-selector-button:hover{
+    transform: scale(1.05);
 }

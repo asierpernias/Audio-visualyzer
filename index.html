@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <title>Audio Visualizer</title>
     <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;900&display=swap" rel="stylesheet">
 </head>
 <body>
     <input type="file" id="file" accept="audio/*">
@@ -62,11 +63,13 @@
             const usadas = Math.floor(data.length * 0.45);
             for (let i = 0; i < barras; i++) { // loop through all frequencies in our data
                 const value = data[Math.floor(i * usadas / barras)]
-                const color = `hsl(${i / barras * 360 + 5}, 80%, 60%)`;
+                const color = ["#2bb3ad", "#efe8d8", "#d9953f"][Math.floor(i / barras * 3)];
                 ctx.save();
                 ctx.translate(centerX,centerY);
                 ctx.rotate(start + step * i);
                 ctx.fillStyle = color;
+                ctx.shadowColor = color;
+                ctx.shadowBlur = 12;
                 ctx.beginPath();
                 ctx.roundRect(
                     80,
